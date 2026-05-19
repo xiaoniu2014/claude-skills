@@ -89,16 +89,12 @@ def process_xiaohongshu_order(input_path: str, output_path: str = None, cutoff_t
                 return match.group(1)
         return ''
 
-    # 规则6: 计算单价和总价
-    df['单价'] = df_original.loc[df.index, '商家应收金额(元)（支付金额）'] / df['SKU件数']
-    df['总价'] = df['单价'] * df['SKU件数']
-
     # 创建规格列
     df['规格'] = df['SKU规格'].apply(parse_sku_spec)
 
     # 重新组织列顺序
     final_cols = ['订单号', '订单状态', '售后状态', '收件人姓名', '收件人电话', '收件人地址',
-                  'SKU规格', '规格', '单价', 'SKU件数', '总价',
+                  'SKU规格', '规格', 'SKU件数',
                   '快递公司', '快递单号', '订单创建时间', '确认收货类型', '是否延迟收货',
                   '用户备注', '包裹备注标记', '包裹备注信息']
 
