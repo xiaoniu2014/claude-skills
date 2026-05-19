@@ -33,17 +33,16 @@ def rename_videos(base_path):
             new_filename = f"{folder_name}_{random_str}{file_ext}"
             new_filepath = os.path.join(root, new_filename)
 
-            # 检查是否已经是新格式
-            if filename.startswith(f"{folder_name}_") and len(filename.split('_')[-1].split('.')[0]) == 8:
-                print(f"跳过（已格式化）: {filename}")
-                skipped_count += 1
-                continue
+            # 如果新旧文件名相同（概率极低），重新生成
+            while new_filename == filename:
+                random_str = ''.join(random.choices(string.ascii_letters + string.digits, k=8))
+                new_filename = f"{folder_name}_{random_str}{file_ext}"
 
             print(f"重命名: {filename} -> {new_filename}")
             os.rename(filepath, new_filepath)
             renamed_count += 1
 
-    print(f"\n完成！共重命名 {renamed_count} 个文件，跳过 {skipped_count} 个已格式化的文件。")
+    print(f"\n完成！共重命名 {renamed_count} 个文件。")
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
